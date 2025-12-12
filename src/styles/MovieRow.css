@@ -1,0 +1,304 @@
+/**
+ * MovieRow Component Styles
+ * 
+ * Purpose: Styling for horizontal scrollable movie rows
+ * Features:
+ * - Smooth horizontal scrolling
+ * - Movie card hover effects with scale animation
+ * - Overlay with movie details on hover
+ * - Scroll navigation buttons
+ * - Responsive grid for mobile
+ */
+
+.movie-row {
+    padding: 2rem 3rem;
+    position: relative;
+}
+
+.movie-row__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--netflix-white);
+    transition: color var(--transition-fast);
+}
+
+.movie-row__title:hover {
+    color: var(--netflix-light-gray);
+}
+
+/* Container for scroll buttons and posters */
+.movie-row__container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Scroll Buttons */
+.movie-row__scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: var(--netflix-white);
+    width: 50px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all var(--transition-medium);
+    cursor: pointer;
+}
+
+.movie-row__container:hover .movie-row__scroll-btn {
+    opacity: 1;
+}
+
+.movie-row__scroll-btn:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.movie-row__scroll-btn--left {
+    left: 0;
+}
+
+.movie-row__scroll-btn--right {
+    right: 0;
+}
+
+/* Posters Container */
+.movie-row__posters {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    padding: 1rem 0;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+}
+
+.movie-row__posters::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+/* Individual Movie Poster */
+.movie-row__poster {
+    position: relative;
+    min-width: 250px;
+    height: 375px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-medium);
+}
+
+.movie-row__poster:hover {
+    transform: scale(1.08);
+    z-index: 10;
+}
+
+.movie-row__poster-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter var(--transition-medium);
+}
+
+.movie-row__poster:hover .movie-row__poster-image {
+    filter: brightness(0.5);
+}
+
+/* Hover Overlay */
+.movie-row__poster-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem 1rem;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.7) 70%,
+            transparent 100%);
+    animation: slideUp var(--transition-medium);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.movie-row__poster-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--netflix-white);
+}
+
+.movie-row__poster-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.movie-row__poster-rating {
+    color: #46d369;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.movie-row__poster-description {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--netflix-light-gray);
+    margin-bottom: 1rem;
+}
+
+/* Action Buttons */
+.movie-row__poster-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.movie-row__poster-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    border: 2px solid var(--netflix-light-gray);
+    color: var(--netflix-white);
+}
+
+.movie-row__poster-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--netflix-white);
+}
+
+.movie-row__poster-btn--play {
+    background-color: var(--netflix-white);
+    color: var(--netflix-black);
+    border-color: var(--netflix-white);
+}
+
+.movie-row__poster-btn--play:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.movie-row__poster-btn--add {
+    background-color: rgba(42, 42, 42, 0.6);
+}
+
+.movie-row__poster-btn--add:hover {
+    background-color: rgba(42, 42, 42, 0.9);
+}
+
+.movie-row__poster-btn--info {
+    background-color: rgba(42, 42, 42, 0.6);
+}
+
+.movie-row__poster-btn--info:hover {
+    background-color: rgba(42, 42, 42, 0.9);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .movie-row {
+        padding: 1.5rem 2rem;
+    }
+
+    .movie-row__poster {
+        min-width: 220px;
+        height: 330px;
+    }
+}
+
+@media (max-width: 768px) {
+    .movie-row {
+        padding: 1.5rem 1.5rem;
+    }
+
+    .movie-row__title {
+        font-size: 1.3rem;
+    }
+
+    .movie-row__scroll-btn {
+        display: none;
+        /* Hide scroll buttons on mobile */
+    }
+
+    .movie-row__poster {
+        min-width: 180px;
+        height: 270px;
+    }
+
+    .movie-row__poster-overlay {
+        padding: 1rem 0.75rem;
+    }
+
+    .movie-row__poster-title {
+        font-size: 1rem;
+    }
+
+    .movie-row__poster-description {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .movie-row {
+        padding: 1rem;
+    }
+
+    .movie-row__title {
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .movie-row__posters {
+        gap: 0.4rem;
+    }
+
+    .movie-row__poster {
+        min-width: 150px;
+        height: 225px;
+    }
+
+    .movie-row__poster:hover {
+        transform: scale(1.03);
+    }
+
+    .movie-row__poster-overlay {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .movie-row__poster-title {
+        font-size: 0.9rem;
+    }
+
+    .movie-row__poster-description {
+        font-size: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .movie-row__poster-btn {
+        width: 32px;
+        height: 32px;
+    }
+}

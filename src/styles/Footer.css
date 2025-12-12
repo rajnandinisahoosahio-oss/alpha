@@ -1,0 +1,161 @@
+/**
+ * Footer Component Styles
+ * 
+ * Purpose: Styling for the bottom page footer
+ * Features:
+ * - Social media icon grid
+ * - Multi-column link layout
+ * - Responsive grid system
+ * - Hover effects
+ */
+
+.footer {
+    background-color: var(--netflix-black);
+    padding: 4rem 3rem 2rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Social Media Icons */
+.footer__social {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.footer__social-link {
+    color: var(--netflix-white);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer__social-link:hover {
+    color: var(--netflix-light-gray);
+    transform: scale(1.1);
+}
+
+/* Footer Links Grid */
+.footer__links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer__column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer__link {
+    color: var(--netflix-gray);
+    font-size: 0.9rem;
+    transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+    color: var(--netflix-light-gray);
+    text-decoration: underline;
+}
+
+/* Service Code Button */
+.footer__service-code {
+    margin-bottom: 1.5rem;
+}
+
+.footer__service-btn {
+    color: var(--netflix-gray);
+    border: 1px solid var(--netflix-gray);
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.footer__service-btn:hover {
+    color: var(--netflix-white);
+    border-color: var(--netflix-white);
+}
+
+/* Copyright */
+.footer__copyright {
+    color: var(--netflix-gray);
+    font-size: 0.85rem;
+    padding-top: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .footer {
+        padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer__links {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 2.5rem 1.5rem 1.5rem;
+    }
+
+    .footer__social {
+        gap: 1.25rem;
+    }
+
+    .footer__links {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+
+    .footer__link {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 2rem 1rem 1rem;
+    }
+
+    .footer__social {
+        gap: 1rem;
+    }
+
+    .footer__social-link svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .footer__links {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .footer__column {
+        gap: 0.5rem;
+    }
+
+    .footer__link {
+        font-size: 0.8rem;
+    }
+
+    .footer__service-btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .footer__copyright {
+        font-size: 0.75rem;
+    }
+}

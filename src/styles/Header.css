@@ -1,0 +1,237 @@
+/**
+ * Header Component Styles
+ * 
+ * Purpose: Styling for the top navigation bar
+ * Features:
+ * - Sticky positioning with transparent to opaque transition
+ * - Flexbox layout for logo, nav, and icons
+ * - Hover effects on navigation links
+ * - Mobile responsive menu
+ * - Smooth transitions
+ */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-header);
+    padding: 1.5rem 3rem;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent);
+    transition: background-color var(--transition-medium);
+}
+
+.header--scrolled {
+    background-color: var(--netflix-black);
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+/* Left Side - Logo and Nav */
+.header__left {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.header__logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--netflix-red);
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.header__logo:hover {
+    transform: scale(1.05);
+}
+
+/* Navigation */
+.header__nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.header__nav-link {
+    color: var(--netflix-white);
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color var(--transition-fast);
+    position: relative;
+}
+
+.header__nav-link:hover {
+    color: var(--netflix-light-gray);
+}
+
+.header__nav-link--active {
+    font-weight: 500;
+}
+
+.header__nav-link--active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--netflix-red);
+}
+
+/* Right Side - Icons and Profile */
+.header__right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header__icon {
+    color: var(--netflix-white);
+    padding: 0.5rem;
+    transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header__icon:hover {
+    color: var(--netflix-light-gray);
+}
+
+/* Profile */
+.header__profile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.header__profile:hover {
+    opacity: 0.8;
+}
+
+.header__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.header__dropdown-icon {
+    transition: transform var(--transition-fast);
+}
+
+.header__profile:hover .header__dropdown-icon {
+    transform: rotate(180deg);
+}
+
+/* Mobile Menu Toggle */
+.header__mobile-toggle {
+    display: none;
+    color: var(--netflix-white);
+    padding: 0.5rem;
+}
+
+/* Mobile Navigation */
+.header__mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem 3rem;
+    background-color: rgba(0, 0, 0, 0.95);
+    animation: slideDown var(--transition-medium);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header__mobile-link {
+    color: var(--netflix-white);
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: color var(--transition-fast);
+}
+
+.header__mobile-link:hover {
+    color: var(--netflix-red);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .header {
+        padding: 1.5rem 2rem;
+    }
+
+    .header__left {
+        gap: 1.5rem;
+    }
+
+    .header__nav {
+        gap: 1rem;
+    }
+
+    .header__nav-link {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem 1.5rem;
+    }
+
+    .header__nav {
+        display: none;
+    }
+
+    .header__mobile-toggle {
+        display: flex;
+    }
+
+    .header__mobile-nav {
+        display: flex;
+    }
+
+    .header__icon:first-child {
+        display: none;
+        /* Hide search on mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1rem;
+    }
+
+    .header__logo {
+        font-size: 1.5rem;
+    }
+
+    .header__right {
+        gap: 1rem;
+    }
+
+    .header__avatar {
+        width: 28px;
+        height: 28px;
+    }
+}
